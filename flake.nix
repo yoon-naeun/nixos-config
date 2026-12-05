@@ -11,10 +11,10 @@
     };
   };
 
-  outputs = { self, nixpkgs, home-manager, ... }: {
+  outputs = { nixpkgs, home-manager, ... }: {
     nixosConfigurations.naeun-nixos = nixpkgs.lib.nixosSystem {
       modules = [
-        ./configuration.nix
+        ./hosts/naeun-nixos
 
         home-manager.nixosModules.home-manager
 
