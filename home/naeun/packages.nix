@@ -3,7 +3,7 @@
 
 let
   # WPS 在 Wayland 下使用 Fcitx5 的 Qt 输入法模块，仅影响 WPS。
-  wpsWithFcitx = pkgs.symlinkJoin {
+  wpsoffice-cn-fcitx = pkgs.symlinkJoin {
     name = "wpsoffice-cn-fcitx";
     paths = [ pkgs.wpsoffice-cn ];
     nativeBuildInputs = [ pkgs.makeWrapper ];
@@ -29,7 +29,7 @@ in
     pkgs.neovim
 
     # 办公软件
-    wpsWithFcitx
+    wpsoffice-cn-fcitx
 
     # 社交通讯
     pkgs.wechat
