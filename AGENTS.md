@@ -19,6 +19,7 @@
 | `flake.lock` | 锁定依赖版本；仅在明确需要更新输入时修改。 |
 | `hosts/<hostname>/default.nix` | 主机入口、模块选择、主机专属设置、用户账户、引导及文件系统相关策略。 |
 | `hosts/<hostname>/hardware-configuration.nix` | 硬件与设备相关配置；不用于放置日常应用设置。 |
+| `pkgs/*.nix` | 自定义软件包的独立定义（下载、构建、包装及桌面集成）；通过 `callPackage` 引用，不承担系统或用户模块职责。 |
 | `modules/*.nix` | 系统级功能模块，例如桌面、网络、输入法框架和 Nix 设置。 |
 | `modules/packages.nix` | 系统级通用软件、命令行工具及必要的系统软件配置。 |
 | `home/<username>/default.nix` | 用户配置入口、用户模块装配及 Home Manager 状态版本。 |

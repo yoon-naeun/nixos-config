@@ -31,6 +31,9 @@ in
     # 办公软件
     wpsoffice-cn-fcitx
 
+    # 网络安全工具
+    (pkgs.callPackage ../../pkgs/yakit.nix { })
+
     # 社交通讯
     pkgs.wechat
     pkgsUnstable.qq
