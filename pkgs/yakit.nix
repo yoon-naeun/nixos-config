@@ -24,6 +24,9 @@ in
 appimageTools.wrapType2 {
   inherit pname version src;
 
+  # 原工作目录在 FHS 环境中不可用时，允许 Bubblewrap 回退。
+  chdirToPwd = false;
+
   extraInstallCommands = ''
     install -Dm644 ${desktopItem}/share/applications/yakit.desktop \
       "$out/share/applications/yakit.desktop"
