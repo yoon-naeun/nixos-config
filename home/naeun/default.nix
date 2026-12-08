@@ -3,6 +3,7 @@
 
 {
   imports = [
+    ./desktop.nix
     ./input-method.nix
     ./packages.nix
   ];
