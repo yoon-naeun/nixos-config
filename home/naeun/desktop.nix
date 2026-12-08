@@ -16,6 +16,9 @@
 
       run ${pkgs.coreutils}/bin/mkdir -p "$configDir"
 
+      # 登录时使用空会话，不恢复上次退出时打开的应用。
+      setConfig ksmserverrc --group General --key loginMode emptySession
+
       # 键盘：登录 Plasma 时开启 NumLock；保留无关的 XKB 选项。
       setConfig kcminputrc --group Keyboard --key NumLock 0
       currentOptions=$("$readConfig" --file "$configDir/kxkbrc" --group Layout --key Options --default "")
