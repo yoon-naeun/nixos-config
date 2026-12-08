@@ -5,6 +5,7 @@
   imports = [
     ./hardware-configuration.nix
     ./nvidia.nix
+    ./plasma-login.nix
 
     ../../modules/nix.nix
     ../../modules/desktop.nix
