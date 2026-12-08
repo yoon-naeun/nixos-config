@@ -34,10 +34,11 @@
       setConfig kwinrc --group Wayland --key InputMethod /run/current-system/sw/share/applications/org.fcitx.Fcitx5.desktop
       setConfig kwinrc --group Wayland --key VirtualKeyboardEnabled true
 
-      # 自然滚动：为鼠标和触控板设置默认值，同时更新已有的设备级覆盖。
-      for group in Pointer Touchpad; do
-        setConfig kcminputrc --group Libinput --group Defaults --group "$group" --key NaturalScroll true
-      done
+      # 仅触控板使用自然滚动，鼠标保持传统滚动方向。
+      setConfig kcminputrc --group Libinput --group Defaults --group Pointer --key NaturalScroll false
+      setConfig kcminputrc --group Libinput --group Defaults --group Touchpad --key NaturalScroll true
+
+      # 清除已有设备的滚动方向覆盖，让 KWin 按设备类型使用上述默认值。
       deviceGroup='^\[Libinput\]\[([0-9]+)\]\[([0-9]+)\]\[(.*)\]$'
       vendor=
       if [ -f "$configDir/kcminputrc" ]; then
@@ -49,7 +50,7 @@
           elif [[ "$line" == \[* ]]; then
             vendor=
           elif [[ -n "$vendor" && "$line" == NaturalScroll=* ]]; then
-            setConfig kcminputrc --group Libinput --group "$vendor" --group "$product" --group "$device" --key NaturalScroll true
+            setConfig kcminputrc --group Libinput --group "$vendor" --group "$product" --group "$device" --key NaturalScroll --delete
           fi
         done < "$configDir/kcminputrc"
       fi
