@@ -30,6 +30,7 @@ in
 
     # 办公软件
     wpsoffice-cn-fcitx
+    pkgs.obsidian
 
     # 网络安全工具
     (pkgs.callPackage ../../pkgs/yakit.nix { })
