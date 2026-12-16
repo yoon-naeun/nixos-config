@@ -29,6 +29,7 @@ in
     pkgs.neovim
     pkgs.nodejs_22
     pkgs.corepack_22
+    pkgs.codex
 
     # 办公软件
     wpsoffice-cn-fcitx
