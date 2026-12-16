@@ -27,6 +27,8 @@ in
     # 开发工具
     pkgs.vscode
     pkgs.neovim
+    pkgs.nodejs_22
+    pkgs.corepack_22
 
     # 办公软件
     wpsoffice-cn-fcitx
