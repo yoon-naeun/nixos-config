@@ -25,6 +25,17 @@
   fileSystems."/home".options = [ "compress=zstd" ];
   fileSystems."/nix".options = [ "compress=zstd" ];
 
+  # Docker 数据使用独立子卷，挂载失败不阻塞系统启动。
+  fileSystems."/var/lib/docker" = {
+    device = "/dev/disk/by-uuid/303d7497-ccde-4377-9061-e61ccd8754ca";
+    fsType = "btrfs";
+    options = [ "subvol=@docker" "compress=zstd" "nofail" ];
+  };
+
+  # Docker 必须在数据子卷挂载成功后启动。
+  virtualisation.docker.enable = true;
+  systemd.services.docker.unitConfig.RequiresMountsFor = "/var/lib/docker";
+
   # 交换空间
   swapDevices = [
     {
@@ -49,6 +60,7 @@
     extraGroups = [
       "wheel"
       "networkmanager"
+      "docker"
     ];
   };
 
